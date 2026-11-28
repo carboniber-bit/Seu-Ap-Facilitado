@@ -31,7 +31,7 @@ export default function Header() {
           </Button>
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center border border-line text-white lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-white lg:hidden"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}

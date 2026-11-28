@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="mx-auto max-w-[1320px] px-5 pb-10 pt-16 md:px-8">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <img src={logo} alt="Seu Ap Facilitado, a um clique de distância" className="w-64 rounded-sm" />
+          <img src={logo} alt="Seu Ap Facilitado, a um clique de distância" className="w-64 rounded-2xl" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
             Seu AP a um clique de distância. Imobiliária em Osasco, SP, com consultoria do início ao
             fim.
@@ -29,7 +29,7 @@ export default function Footer() {
             <Whatsapp width={18} height={18} /> {PHONE_DISPLAY}
           </a>
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-sm text-white/80 hover:text-gold">
-            <Instagram width={18} height={18} /> @seu_ap_facilitado
+            <Instagram width={18} height={18} /> Instagram
           </a>
         </div>
       </div>

@@ -3,27 +3,28 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import { Whatsapp } from './components/Icons'
 import Marquee from './components/Marquee'
 import Process from './components/Process'
 import Reviews from './components/Reviews'
 import Services from './components/Services'
-import { Whatsapp } from './components/Icons'
 import { waLink } from './lib'
 
 export default function App() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-[1320px] border-x border-dashed border-line lg:border-x">
-        <Hero />
-        <Marquee />
-        <About />
-        <Services />
-        <Process />
-        <Reviews />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero>
+        <main className="mx-auto w-full max-w-[1320px] border-x border-dashed border-line bg-black">
+          <Marquee />
+          <About />
+          <Services />
+          <Process />
+          <Reviews />
+          <Contact />
+        </main>
+        <Footer />
+      </Hero>
       <a
         href={waLink()}
         target="_blank"

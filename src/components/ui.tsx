@@ -16,7 +16,7 @@ export function Button({ href, children, variant = 'gold', external, className =
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`group inline-flex min-h-12 items-stretch border text-sm font-semibold transition-colors ${
+      className={`group ${className.includes('hidden') ? '' : 'inline-flex'} min-h-12 items-stretch rounded-full border text-sm font-semibold transition-colors ${
         gold
           ? 'border-gold bg-gold text-black hover:bg-gold-soft hover:border-gold-soft'
           : 'border-white/70 bg-black text-white hover:border-gold hover:text-gold'
@@ -24,7 +24,7 @@ export function Button({ href, children, variant = 'gold', external, className =
     >
       <span className="flex items-center px-5">{children}</span>
       <span
-        className={`m-1 flex w-10 items-center justify-center transition-transform group-hover:translate-x-0.5 ${
+        className={`m-1 flex w-10 items-center rounded-full justify-center transition-transform group-hover:translate-x-0.5 ${
           gold ? 'bg-black text-gold' : 'bg-gold text-black'
         }`}
       >

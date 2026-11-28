@@ -13,7 +13,7 @@ export default function About() {
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-px border border-dashed border-line bg-line lg:grid-cols-12">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] border border-dashed border-line bg-line lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-10 bg-black p-7 lg:col-span-4 lg:p-10">
             <p className="text-sm font-medium text-gold">A equipe</p>
             <div>

@@ -34,7 +34,7 @@ export default function Services() {
           {services.map((s) => (
             <article
               key={s.title}
-              className="group flex min-h-72 flex-col justify-between border border-dashed border-line bg-surface p-6 transition-colors hover:border-gold/60"
+              className="group flex min-h-72 flex-col justify-between rounded-3xl border border-dashed border-line bg-surface p-6 transition-colors hover:border-gold/60"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-black">
                 {s.icon}

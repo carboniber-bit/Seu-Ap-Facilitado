@@ -40,11 +40,11 @@ export default function Process() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className={`relative border border-dashed border-line bg-black p-6 md:p-8 ${
+              className={`relative rounded-3xl border border-dashed border-line bg-black p-6 md:p-8 ${
                 i % 2 ? 'lg:ml-16' : 'lg:mr-16'
               }`}
             >
-              <span className="absolute -top-px right-6 -translate-y-1/2 bg-gold px-3 py-1 text-xs font-semibold text-black">
+              <span className="absolute -top-px right-6 -translate-y-1/2 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-black">
                 Passo {i + 1}
               </span>
               <h3 className="text-xl font-semibold text-gold">{s.title}</h3>

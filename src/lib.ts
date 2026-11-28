@@ -1,6 +1,6 @@
 export const PHONE_DISPLAY = '(11) 97873-6608'
 export const PHONE_WA = '5511978736608'
-export const INSTAGRAM = 'https://www.instagram.com/seu_ap_facilitado'
+export const INSTAGRAM = 'https://www.instagram.com/p/DdFYXaRSkyz/'
 export const ADDRESS = 'R. Sensitiva, 53 - Jardim das Flores, Osasco - SP, 06120-320'
 export const MAPS_EMBED =
   'https://www.google.com/maps?q=R.+Sensitiva,+53+-+Jardim+das+Flores,+Osasco+-+SP,+06120-320&output=embed'
