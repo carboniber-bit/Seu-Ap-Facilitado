@@ -1,15 +1,10 @@
 import { waLink } from '../lib'
+import Azzure from './Azzure'
 import { Button, Section, Tag } from './ui'
 
 type Room = { x: number; y: number; w: number; h: number; label: string }
 
 const PLANS: Record<string, Room[]> = {
-  studio: [
-    { x: 10, y: 10, w: 110, h: 120, label: 'Sala e dormitório' },
-    { x: 120, y: 10, w: 70, h: 50, label: 'Cozinha' },
-    { x: 120, y: 60, w: 70, h: 35, label: 'Banho' },
-    { x: 120, y: 95, w: 70, h: 35, label: 'Varanda' },
-  ],
   dois: [
     { x: 10, y: 10, w: 60, h: 55, label: 'Dorm. 1' },
     { x: 10, y: 65, w: 60, h: 65, label: 'Dorm. 2' },
@@ -61,14 +56,6 @@ function FloorPlan({ plan, name }: { plan: keyof typeof PLANS; name: string }) {
 
 const examples = [
   {
-    plan: 'studio' as const,
-    name: 'Studio compacto',
-    region: 'Osasco',
-    stage: 'Lançamento',
-    specs: ['1 dormitório', 'Varanda', 'Ideal para morar ou investir'],
-    text: 'Planta enxuta, perto de transporte e comércio. Costuma atrair quem compra o primeiro imóvel ou quer renda de aluguel.',
-  },
-  {
     plan: 'dois' as const,
     name: '2 dormitórios com varanda',
     region: 'Barueri',
@@ -104,12 +91,17 @@ export default function Examples() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/65 lg:col-span-5 lg:justify-self-end">
-            Exemplos ilustrativos de como é um apartamento na planta. Empreendimentos, plantas e condições
-            reais variam: fale com um corretor para ver o que está disponível agora.
+            Um empreendimento real que a gente atende e dois exemplos ilustrativos de plantas. Condições variam
+            por empreendimento: fale com um corretor para ver o que está disponível agora.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14">
+          <Azzure />
+        </div>
+
+        <p className="mt-14 text-sm font-medium text-gold">Exemplos ilustrativos de plantas</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
           {examples.map((e) => (
             <article key={e.name} className="flex flex-col overflow-hidden rounded-3xl border border-dashed border-line bg-surface">
               <div className="relative aspect-[10/7] border-b border-dashed border-line bg-black p-4">
