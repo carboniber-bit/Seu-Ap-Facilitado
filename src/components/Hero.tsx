@@ -1,5 +1,6 @@
 import torre from '../assets/hero-torre.jpg'
-import dunaWind from '../assets/hero-duna-wind.jpg'
+import dunaWind from '../assets/hero-duna-wind-16x9.jpg'
+import dunaWindMobile from '../assets/hero-duna-wind-4x5.jpg'
 import { waLink } from '../lib'
 import { Button } from './ui'
 import ScrollExpandMedia from './ScrollExpandMedia'
@@ -12,6 +13,7 @@ export default function Hero({ children }: { children: ReactNode }) {
       mediaSrc={torre}
       mediaAlt="Torre residencial iluminada à noite"
       secondMediaSrc={dunaWind}
+      secondMediaSrcMobile={dunaWindMobile}
       secondMediaAlt="Duas torres residenciais com varandas jardim, iluminadas à noite"
       bgImageSrc={torre}
       titleLeft="Seu AP"

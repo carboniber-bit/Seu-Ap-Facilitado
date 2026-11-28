@@ -6,6 +6,8 @@ interface Props {
   mediaAlt: string
   /** Segunda imagem: aparece (fade) conforme a mídia expande. */
   secondMediaSrc?: string
+  /** Versão da segunda imagem para celular (ex.: 4:5). */
+  secondMediaSrcMobile?: string
   secondMediaAlt?: string
   bgImageSrc: string
   /** Primeira e segunda parte do título: uma sai para a esquerda, a outra para a direita. */
@@ -31,6 +33,7 @@ export default function ScrollExpandMedia({
   mediaSrc,
   mediaAlt,
   secondMediaSrc,
+  secondMediaSrcMobile,
   secondMediaAlt = '',
   bgImageSrc,
   titleLeft,
@@ -212,7 +215,7 @@ export default function ScrollExpandMedia({
                   {secondMediaSrc && (
                     <div className="absolute inset-0 overflow-hidden" style={{ opacity: fade }}>
                       <img
-                        src={secondMediaSrc}
+                        src={isMobile && secondMediaSrcMobile ? secondMediaSrcMobile : secondMediaSrc}
                         alt={secondMediaAlt}
                         className="relative h-full w-full object-cover"
                       />
