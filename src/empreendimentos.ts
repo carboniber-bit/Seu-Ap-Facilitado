@@ -1,0 +1,87 @@
+import azzureFachada from './assets/azzure-predio.jpg'
+import azzure98 from './assets/azzure-planta-98.jpg'
+import azzure120 from './assets/azzure-planta-120.jpg'
+import maximaPredio from './assets/maxima-predio.jpg'
+import maximaFachada from './assets/maxima-fachada.jpg'
+import maximaPiscina from './assets/maxima-piscina.jpg'
+import maximaQuadra from './assets/maxima-quadra.jpg'
+import maximaPlanta from './assets/maxima-planta.jpg'
+
+export type Media =
+  | { type: 'image'; src: string; label: string; alt: string; fit?: 'cover' | 'contain' }
+  | { type: 'video'; src: string; poster: string; label: string; alt: string }
+
+export type Empreendimento = {
+  id: string
+  name: string
+  place: string
+  summary: string
+  ficha: { k: string; v: string }[]
+  listTitle?: string
+  list?: { a: string; b: string }[]
+  chipsTitle?: string
+  chips?: string[]
+  media: Media[]
+  cta: string
+  waMessage: string
+}
+
+export const AZZURE: Empreendimento = {
+  id: 'azzure',
+  name: 'Azzure Resort Life',
+  place: 'Avenida Bussocaba, Osasco',
+  summary:
+    'Empreendimento em frente à Cidade de Deus (Bradesco), em Osasco. É um dos trabalhos reais da Seu AP Facilitado: a gente apresenta as plantas, leva você ao decorado e acompanha a compra.',
+  ficha: [
+    { k: 'Terreno', v: '+9.500 m²' },
+    { k: 'Torres', v: '2 torres' },
+    { k: 'Vagas', v: '1 ou 2 vagas' },
+  ],
+  listTitle: 'Plantas disponíveis',
+  list: [
+    { a: '63 m²', b: '2 dorms (1 suíte)' },
+    { a: '72 m²', b: '2 suítes' },
+    { a: '80 m²', b: '3 dorms (1 suíte)' },
+    { a: '98 m²', b: '3 dorms + lavabo' },
+    { a: '120 m²', b: '3 suítes' },
+  ],
+  media: [
+    { type: 'image', src: azzureFachada, label: 'Fachada', alt: 'Fachada das torres do Azzure Resort Life ao entardecer', fit: 'cover' },
+    { type: 'image', src: azzure98, label: 'Planta 98 m²', alt: 'Planta do apartamento decorado Azzure de 98 metros quadrados, com 2 suítes e 2 vagas', fit: 'contain' },
+    { type: 'image', src: azzure120, label: 'Planta 120 m²', alt: 'Planta do apartamento decorado Azzure de 120 metros quadrados, com 3 suítes e 2 vagas', fit: 'contain' },
+  ],
+  cta: 'Quero saber mais do Azzure',
+  waMessage: 'Olá! Tenho interesse no Azzure Resort Life (Av. Bussocaba, Osasco). Pode me passar as plantas e condições?',
+}
+
+export const MAXIMA: Empreendimento = {
+  id: 'maxima',
+  name: 'Máxima',
+  place: 'Presidente Altino, Osasco',
+  summary:
+    'Apartamento de 59 m² com 2 suítes, em Presidente Altino, Osasco. Outro trabalho real da Seu AP Facilitado, com entrega prevista para junho de 2029.',
+  ficha: [
+    { k: 'Metragem', v: '59 m²' },
+    { k: 'Suítes', v: '2 suítes' },
+    { k: 'Vaga', v: '1 livre, coberta e demarcada' },
+    { k: 'Entrega', v: 'Junho de 2029' },
+  ],
+  chipsTitle: 'Diferenciais da unidade',
+  chips: [
+    'Paredes convencionais',
+    'Churrasqueira a carvão',
+    'Depósito privativo',
+    '4 pontos para ar-condicionado',
+    'Janelas com persianas blackout',
+  ],
+  media: [
+    { type: 'image', src: maximaPredio, label: 'Torre', alt: 'Torre do empreendimento Máxima ao entardecer', fit: 'cover' },
+    { type: 'video', src: '/videos/maxima.mp4', poster: '/videos/maxima.jpg', label: 'Vídeo', alt: 'Vídeo de apresentação da planta de 59 metros do Máxima' },
+    { type: 'image', src: maximaFachada, label: 'Fachada', alt: 'Fachada e térreo do Máxima com paisagismo', fit: 'cover' },
+    { type: 'image', src: maximaPiscina, label: 'Piscina', alt: 'Piscina com espreguiçadeiras e área de lazer', fit: 'cover' },
+    { type: 'image', src: maximaQuadra, label: 'Quadra', alt: 'Quadra de areia com pergolado e área de descanso', fit: 'cover' },
+    { type: 'image', src: maximaPlanta, label: 'Planta 59 m²', alt: 'Planta do apartamento decorado Máxima de 59 metros quadrados, com 2 suítes e 1 vaga', fit: 'contain' },
+  ],
+  cta: 'Quero saber mais do Máxima',
+  waMessage: 'Olá! Tenho interesse no Máxima (Presidente Altino, Osasco), apartamento de 59 m². Pode me passar valores e condições?',
+}

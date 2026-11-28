@@ -1,5 +1,6 @@
 import { waLink } from '../lib'
-import Azzure from './Azzure'
+import Empreendimento from './Empreendimento'
+import { AZZURE, MAXIMA } from '../empreendimentos'
 import { Button, Section, Tag } from './ui'
 
 type Room = { x: number; y: number; w: number; h: number; label: string }
@@ -91,13 +92,14 @@ export default function Examples() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/65 lg:col-span-5 lg:justify-self-end">
-            Um empreendimento real que a gente atende e dois exemplos ilustrativos de plantas. Condições variam
+            Dois empreendimentos reais que a gente atende e dois exemplos ilustrativos de plantas. Condições variam
             por empreendimento: fale com um corretor para ver o que está disponível agora.
           </p>
         </div>
 
-        <div className="mt-14">
-          <Azzure />
+        <div className="mt-14 flex flex-col gap-6">
+          <Empreendimento data={MAXIMA} />
+          <Empreendimento data={AZZURE} />
         </div>
 
         <p className="mt-14 text-sm font-medium text-gold">Exemplos ilustrativos de plantas</p>
