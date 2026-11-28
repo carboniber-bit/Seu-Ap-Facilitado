@@ -62,7 +62,7 @@ export default function Faq() {
           {faqs.map((f) => (
             <details
               key={f.q}
-              className="group rounded-3xl border border-dashed border-line bg-surface open:border-gold/50"
+              className="group border border-dashed border-line bg-surface open:border-gold/50"
             >
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 text-base font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
                 {f.q}

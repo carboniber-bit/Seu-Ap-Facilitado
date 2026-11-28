@@ -195,7 +195,7 @@ export default function ScrollExpandMedia({
           <div className="relative z-10 flex w-full flex-col items-center">
             <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center">
               <motion.div
-                className="absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 rounded-[2rem]"
+                className="absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
                 style={{
                   width: `${mediaWidth}px`,
                   height: `${mediaHeight}px`,
@@ -204,7 +204,7 @@ export default function ScrollExpandMedia({
                   boxShadow: '0 0 60px rgba(246, 182, 70, 0.18)',
                 }}
               >
-                <div className="relative h-full w-full overflow-hidden rounded-[2rem] border border-white/15">
+                <div className="relative h-full w-full overflow-hidden border border-white/15">
                   <img
                     src={mediaSrc}
                     alt={mediaAlt}

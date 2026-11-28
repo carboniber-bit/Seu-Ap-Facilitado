@@ -35,9 +35,9 @@ export default function Services() {
           {services.map((s) => (
             <article
               key={s.title}
-              className="group flex flex-col justify-start gap-3 rounded-2xl border border-dashed border-line bg-surface p-2 sm:gap-6 sm:rounded-3xl sm:p-6 transition-colors hover:border-gold/60"
+              className="group flex flex-col justify-start gap-3 border border-dashed border-line bg-surface p-2 sm:gap-6 sm:p-6 transition-colors hover:border-gold/60"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-lg sm:rounded-2xl border border-dashed border-line bg-black">
+              <div className="aspect-[16/10] w-full overflow-hidden border border-dashed border-line bg-black">
                 {s.art}
               </div>
               <div>

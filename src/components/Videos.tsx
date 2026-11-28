@@ -40,7 +40,7 @@ function VideoModal({ video, onClose }: { video: (typeof VIDEOS)[number]; onClos
         onClick={(e) => e.stopPropagation()}
       >
         <video
-          className="h-full w-full bg-black object-contain sm:rounded-3xl"
+          className="h-full w-full bg-black object-contain"
           src={video.src}
           poster={video.poster}
           controls
@@ -95,7 +95,7 @@ export default function Videos() {
               type="button"
               onClick={() => setActive(i)}
               aria-label={`Assistir em tela cheia: ${v.title}`}
-              className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl border border-dashed border-line bg-black sm:rounded-3xl"
+              className="group relative block aspect-[9/16] w-full overflow-hidden border border-dashed border-line bg-black"
             >
               <img src={v.poster} alt="" className="h-full w-full object-cover" loading="lazy" />
               <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />

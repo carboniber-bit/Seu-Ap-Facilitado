@@ -47,7 +47,7 @@ export default function Reviews() {
 
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {reviews.map((r) => (
-            <figure key={r.name} className="flex flex-col justify-between gap-8 rounded-3xl border border-dashed border-line bg-surface p-7">
+            <figure key={r.name} className="flex flex-col justify-between gap-8 border border-dashed border-line bg-surface p-7">
               <blockquote className="text-[15px] leading-relaxed text-white/85">“{r.text}”</blockquote>
               <figcaption className="flex items-center justify-between gap-4 border-t border-dashed border-line pt-5">
                 <span className="text-sm font-semibold">{r.name}</span>

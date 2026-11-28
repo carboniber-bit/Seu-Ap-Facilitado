@@ -32,11 +32,11 @@ export default function Apartamentos() {
           <Empreendimento data={AZZURE} />
         </div>
 
-        <div className="mt-14 rounded-[2rem] border border-dashed border-line bg-surface/50 p-7 md:p-10">
+        <div className="mt-14 border border-dashed border-line bg-surface/50 p-7 md:p-10">
           <p className="text-sm font-medium text-gold">Como costuma funcionar a compra na planta</p>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             {phases.map((p, i) => (
-              <li key={p.title} className="rounded-2xl border border-dashed border-line bg-black p-6">
+              <li key={p.title} className="border border-dashed border-line bg-black p-6">
                 <span className="text-xs font-semibold text-mist">Etapa {i + 1}</span>
                 <h3 className="mt-2 text-lg font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/65">{p.text}</p>

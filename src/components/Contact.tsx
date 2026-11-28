@@ -5,7 +5,7 @@ import { Clock, Instagram, Phone, Pin, Whatsapp } from './Icons'
 import { Section, Tag } from './ui'
 
 const field =
-  'mt-2 w-full rounded-xl border border-line bg-black px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-gold focus:outline-none'
+  'mt-2 w-full border border-line bg-black px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-gold focus:outline-none'
 
 export default function Contact() {
   const [nome, setNome] = useState('')
@@ -29,7 +29,7 @@ export default function Contact() {
         </ScrollFloat>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-12">
-          <form onSubmit={submit} className="rounded-3xl border border-dashed border-line bg-surface p-7 md:p-9 lg:col-span-5">
+          <form onSubmit={submit} className="border border-dashed border-line bg-surface p-7 md:p-9 lg:col-span-5">
             <h3 className="text-xl font-semibold">Receba atendimento pelo WhatsApp</h3>
             <p className="mt-2 text-sm text-white/65">
               Preencha e abrimos a conversa já com a sua mensagem pronta.
@@ -61,7 +61,7 @@ export default function Contact() {
           </form>
 
           <div className="grid gap-4 lg:col-span-7">
-            <div className="grid gap-px overflow-hidden rounded-3xl border border-dashed border-line bg-line sm:grid-cols-2">
+            <div className="grid gap-px overflow-hidden border border-dashed border-line bg-line sm:grid-cols-2">
               {[
                 { icon: <Pin />, label: 'Endereço', value: ADDRESS, href: MAPS_LINK },
                 { icon: <Phone />, label: 'Telefone e WhatsApp', value: PHONE_DISPLAY, href: waLink() },
@@ -84,7 +84,7 @@ export default function Contact() {
                 )
               })}
             </div>
-            <div className="min-h-[280px] flex-1 overflow-hidden rounded-3xl border border-dashed border-line">
+            <div className="min-h-[280px] flex-1 overflow-hidden border border-dashed border-line">
               <iframe
                 title="Mapa com a localização da Seu Ap Facilitado em Osasco"
                 src={MAPS_EMBED}

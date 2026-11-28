@@ -9,9 +9,9 @@ export default function Empreendimento({ data }: { data: Emp }) {
   const cur = data.media[i]
 
   return (
-    <article className="grid overflow-hidden rounded-[2rem] border border-dashed border-gold/50 bg-surface lg:grid-cols-12">
+    <article className="grid overflow-hidden border border-dashed border-gold/50 bg-surface lg:grid-cols-12">
       <div className="min-w-0 bg-black p-4 sm:p-6 lg:col-span-5">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black">
+        <div className="relative aspect-[4/5] overflow-hidden bg-black">
           {cur.type === 'video' ? (
             <video
               key={cur.src}
@@ -60,7 +60,7 @@ export default function Empreendimento({ data }: { data: Emp }) {
               role="tab"
               aria-selected={idx === i}
               onClick={() => setI(idx)}
-              className={`w-24 shrink-0 overflow-hidden rounded-xl border text-left transition-colors ${
+              className={`w-24 shrink-0 overflow-hidden border text-left transition-colors ${
                 idx === i ? 'border-gold' : 'border-line hover:border-white/40'
               }`}
             >
@@ -100,7 +100,7 @@ export default function Empreendimento({ data }: { data: Emp }) {
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/70">{data.summary}</p>
 
           {data.price && (
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 rounded-2xl border border-gold/40 bg-gold/[0.06] px-5 py-4">
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border border-gold/40 bg-gold/[0.06] px-5 py-4">
               <div>
                 <p className="text-xs font-medium text-mist">A partir de</p>
                 <p className="mt-1 text-3xl font-semibold tracking-tight text-gold">{data.price.value}</p>
@@ -116,7 +116,7 @@ export default function Empreendimento({ data }: { data: Emp }) {
 
           <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {data.ficha.map((f) => (
-              <div key={f.k} className="rounded-2xl border border-dashed border-line bg-black p-4">
+              <div key={f.k} className="border border-dashed border-line bg-black p-4">
                 <dt className="text-xs text-mist">{f.k}</dt>
                 <dd className="mt-1 text-sm font-semibold">{f.v}</dd>
               </div>
@@ -130,7 +130,7 @@ export default function Empreendimento({ data }: { data: Emp }) {
                 {data.list.map((p) => (
                   <li
                     key={p.a}
-                    className="flex items-center justify-between gap-4 rounded-full border border-line bg-black px-5 py-2.5 text-sm"
+                    className="flex items-center justify-between gap-4 border border-line bg-black px-5 py-2.5 text-sm"
                   >
                     <span className="font-semibold">{p.a}</span>
                     <span className="text-white/70">{p.b}</span>

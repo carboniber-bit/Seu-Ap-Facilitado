@@ -22,12 +22,16 @@ export default function App() {
         <ShapeGrid
           shape="square"
           direction="diagonal"
-          lineColor="#2b2415"
+          lineColor="#1a160d"
           hoverColor="#f6b646"
           hoverFillColor="#f6b646"
-          fillOpacity={0.08}
+          glow={0.1}
+          radius={1}
+          opacity={0.7}
+          clickCascade={false}
+          fillOpacity={0.04}
           cellSize={48}
-          speed={0.35}
+          speed={0.2}
           fade={0}
           twinkle={0}
         />
