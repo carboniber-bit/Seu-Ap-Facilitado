@@ -26,6 +26,8 @@ export type Empreendimento = {
   list?: { a: string; b: string }[]
   chipsTitle?: string
   chips?: string[]
+  /** Preço ilustrativo (a confirmar). */
+  price?: { value: string; note: string }
   media: Media[]
   cta: string
   waMessage: string
@@ -50,6 +52,7 @@ export const AZZURE: Empreendimento = {
     { a: '98 m²', b: '3 dorms + lavabo' },
     { a: '120 m²', b: '3 suítes' },
   ],
+  price: { value: 'R$ 640.000', note: 'Unidades de 63 m²' },
   media: [
     { type: 'image', src: azzureFachada, label: 'Fachada', alt: 'Fachada das duas torres do Azzure Resort Life ao entardecer', fit: 'blur' },
     { type: 'video', src: '/videos/azzure-98.mp4', poster: '/videos/azzure-98.jpg', label: 'Vídeo 98 m²', alt: 'Vídeo do apartamento decorado Azzure de 98 metros quadrados' },
@@ -84,6 +87,7 @@ export const MAXIMA: Empreendimento = {
     '4 pontos para ar-condicionado',
     'Janelas com persianas blackout',
   ],
+  price: { value: 'R$ 520.000', note: 'Unidade de 59 m²' },
   media: [
     { type: 'image', src: maximaPredio, label: 'Torre', alt: 'Torre do empreendimento Máxima ao entardecer', fit: 'cover' },
     { type: 'video', src: '/videos/maxima.mp4', poster: '/videos/maxima.jpg', label: 'Vídeo', alt: 'Vídeo de apresentação da planta de 59 metros do Máxima' },
@@ -117,6 +121,7 @@ export const BOREAL: Empreendimento = {
     'Janelas com persianas blackout',
     'Fechadura com biometria',
   ],
+  price: { value: 'R$ 389.000', note: 'Unidades de 41 m²' },
   media: [
     { type: 'image', src: borealFachada, label: 'Fachada', alt: 'Fachada da torre do Boreal ao entardecer', fit: 'cover' },
     { type: 'video', src: '/videos/boreal-1.mp4', poster: '/videos/boreal-1.jpg', label: 'Vídeo 72 m²', alt: 'Vídeo do apartamento decorado Boreal de 72 metros quadrados' },

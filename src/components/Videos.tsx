@@ -1,34 +1,66 @@
+import { useEffect, useRef, useState } from 'react'
 import { INSTAGRAM, VIDEOS } from '../lib'
 
-function VideoCard({ src, poster, title, text }: (typeof VIDEOS)[number]) {
+function PlayIcon({ size = 22 }: { size?: number }) {
   return (
-    <figure className="flex flex-col overflow-hidden rounded-3xl border border-dashed border-line bg-surface">
-      <div className="aspect-[9/16] w-full bg-black">
-        <video
-          className="h-full w-full object-cover"
-          src={src}
-          poster={poster}
-          controls
-          playsInline
-          preload="none"
-          aria-label={`Vídeo: ${title}`}
-          onPlay={(e) => {
-            // Pausa os outros vídeos para tocar um de cada vez.
-            document.querySelectorAll('video').forEach((v) => {
-              if (v !== e.currentTarget) v.pause()
-            })
-          }}
-        />
-      </div>
-      <figcaption className="p-6">
-        <h4 className="text-base font-semibold text-gold">{title}</h4>
-        <p className="mt-2 text-sm leading-relaxed text-white/70">{text}</p>
-      </figcaption>
-    </figure>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  )
+}
+
+/** Player em tela cheia (ou quase): fecha com Esc, clique fora ou no botão. */
+function VideoModal({ video, onClose }: { video: (typeof VIDEOS)[number]; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [onClose])
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Vídeo: ${video.title}`}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-0 sm:p-6"
+      onClick={onClose}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label="Fechar vídeo"
+        className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-gold text-black"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <video
+        className="h-full max-h-[100dvh] w-full max-w-full bg-black object-contain sm:h-[94dvh] sm:w-auto sm:rounded-3xl"
+        style={{ aspectRatio: '9 / 16' }}
+        src={video.src}
+        poster={video.poster}
+        controls
+        autoPlay
+        playsInline
+        onClick={(e) => e.stopPropagation()}
+      />
+    </div>
   )
 }
 
 export default function Videos() {
+  const [active, setActive] = useState<number | null>(null)
+
   return (
     <div className="mt-20 border-t border-dashed border-line pt-14">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -47,11 +79,34 @@ export default function Videos() {
           Mais vídeos no Instagram
         </a>
       </div>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
-        {VIDEOS.map((v) => (
-          <VideoCard key={v.src} {...v} />
+
+      {/* Três vídeos lado a lado, inclusive no celular. Toque para ampliar. */}
+      <div className="mt-10 grid grid-cols-3 gap-2 sm:gap-5">
+        {VIDEOS.map((v, i) => (
+          <figure key={v.src} className="min-w-0">
+            <button
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Assistir em tela cheia: ${v.title}`}
+              className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl border border-dashed border-line bg-black sm:rounded-3xl"
+            >
+              <img src={v.poster} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/10" />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-black transition-transform group-hover:scale-105 sm:h-16 sm:w-16">
+                  <PlayIcon size={22} />
+                </span>
+              </span>
+            </button>
+            <figcaption className="mt-3 px-1">
+              <h4 className="text-xs font-semibold leading-snug text-gold sm:text-base">{v.title}</h4>
+              <p className="mt-1 hidden text-sm leading-relaxed text-white/70 sm:block">{v.text}</p>
+            </figcaption>
+          </figure>
         ))}
       </div>
+
+      {active !== null && <VideoModal video={VIDEOS[active]} onClose={() => setActive(null)} />}
     </div>
   )
 }

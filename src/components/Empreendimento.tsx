@@ -99,6 +99,21 @@ export default function Empreendimento({ data }: { data: Emp }) {
           </h3>
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/70">{data.summary}</p>
 
+          {data.price && (
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 rounded-2xl border border-gold/40 bg-gold/[0.06] px-5 py-4">
+              <div>
+                <p className="text-xs font-medium text-mist">A partir de</p>
+                <p className="mt-1 text-3xl font-semibold tracking-tight text-gold">{data.price.value}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs text-white/70">{data.price.note}</p>
+                <p className="mt-1 inline-block rounded-full border border-line px-3 py-1 text-[11px] text-mist">
+                  Valor ilustrativo, a confirmar
+                </p>
+              </div>
+            </div>
+          )}
+
           <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {data.ficha.map((f) => (
               <div key={f.k} className="rounded-2xl border border-dashed border-line bg-black p-4">

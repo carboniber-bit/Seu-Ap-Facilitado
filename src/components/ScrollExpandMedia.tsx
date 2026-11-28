@@ -4,6 +4,9 @@ import { motion } from 'framer-motion'
 interface Props {
   mediaSrc: string
   mediaAlt: string
+  /** Segunda imagem: aparece (fade) conforme a mídia expande. */
+  secondMediaSrc?: string
+  secondMediaAlt?: string
   bgImageSrc: string
   /** Primeira e segunda parte do título: uma sai para a esquerda, a outra para a direita. */
   titleLeft: string
@@ -27,6 +30,8 @@ const prefersReducedMotion = () =>
 export default function ScrollExpandMedia({
   mediaSrc,
   mediaAlt,
+  secondMediaSrc,
+  secondMediaAlt = '',
   bgImageSrc,
   titleLeft,
   titleRight,
@@ -162,6 +167,7 @@ export default function ScrollExpandMedia({
   const baseHeight = Math.min(400, vh * 0.4)
   const mediaHeight = baseHeight + scrollProgress * (isMobile ? 200 : 400)
   const textShift = scrollProgress * (isMobile ? 180 : 150)
+  const fade = Math.min(Math.max((scrollProgress - 0.3) / 0.5, 0), 1)
   const introOpacity = Math.max(0, 1 - scrollProgress * 2.5)
 
   return (
@@ -199,10 +205,27 @@ export default function ScrollExpandMedia({
                   <img
                     src={mediaSrc}
                     alt={mediaAlt}
-                    className="h-full w-full object-cover"
-                    style={{ objectPosition: `50% ${40 + scrollProgress * 22}%` }}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{ objectPosition: `50% ${40 + scrollProgress * 22}%`, opacity: secondMediaSrc ? 1 - fade : 1 }}
                     fetchPriority="high"
                   />
+                  {secondMediaSrc && (
+                    <div className="absolute inset-0 overflow-hidden" style={{ opacity: fade }}>
+                      {isMobile && (
+                        <img
+                          src={secondMediaSrc}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
+                        />
+                      )}
+                      <img
+                        src={secondMediaSrc}
+                        alt={secondMediaAlt}
+                        className={`relative h-full w-full ${isMobile ? 'object-contain' : 'object-cover'}`}
+                      />
+                    </div>
+                  )}
                   <motion.div
                     className="absolute inset-0 bg-black"
                     initial={{ opacity: 0.5 }}

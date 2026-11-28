@@ -1,4 +1,5 @@
-import predio from '../assets/predio.jpg'
+import torre from '../assets/hero-torre.jpg'
+import dunaWind from '../assets/hero-duna-wind.jpg'
 import { waLink } from '../lib'
 import { Button } from './ui'
 import ScrollExpandMedia from './ScrollExpandMedia'
@@ -8,9 +9,11 @@ import type { ReactNode } from 'react'
 export default function Hero({ children }: { children: ReactNode }) {
   return (
     <ScrollExpandMedia
-      mediaSrc={predio}
-      mediaAlt="Edifício residencial iluminado ao entardecer"
-      bgImageSrc={predio}
+      mediaSrc={torre}
+      mediaAlt="Torre residencial iluminada à noite"
+      secondMediaSrc={dunaWind}
+      secondMediaAlt="Duas torres residenciais com varandas jardim, iluminadas à noite"
+      bgImageSrc={torre}
       titleLeft="Seu AP"
       titleRight="facilitado."
       date="Osasco, SP"
