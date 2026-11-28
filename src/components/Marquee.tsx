@@ -12,7 +12,7 @@ const items = [
 export default function Marquee() {
   const row = [...items, ...items]
   return (
-    <div className="overflow-hidden border-b border-dashed border-line bg-black py-6" aria-label="Destaques">
+    <div className="overflow-hidden border-b border-dashed border-line bg-black/60 py-6" aria-label="Destaques">
       <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
         {[...row, ...row].map((t, i) => (
           <span key={i} className="flex items-center gap-10 text-xl font-semibold md:text-2xl">

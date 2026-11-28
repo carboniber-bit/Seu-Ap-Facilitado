@@ -9,6 +9,7 @@ import { Whatsapp } from './components/Icons'
 import Marquee from './components/Marquee'
 import Process from './components/Process'
 import Reviews from './components/Reviews'
+import ShapeGrid from './components/ShapeGrid'
 import Services from './components/Services'
 import { waLink } from './lib'
 import { useScrollReveal } from './useScrollReveal'
@@ -17,9 +18,23 @@ export default function App() {
   useScrollReveal()
   return (
     <>
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        <ShapeGrid
+          shape="square"
+          direction="diagonal"
+          lineColor="#2b2415"
+          hoverColor="#f6b646"
+          hoverFillColor="#f6b646"
+          fillOpacity={0.08}
+          cellSize={48}
+          speed={0.35}
+          fade={0}
+          twinkle={0}
+        />
+      </div>
       <Header />
       <Hero>
-        <main className="mx-auto w-full max-w-[1320px] border-x border-dashed border-line bg-black">
+        <main className="mx-auto w-full max-w-[1320px] border-x border-dashed border-line">
           <Marquee />
           <About />
           <Apartamentos />
