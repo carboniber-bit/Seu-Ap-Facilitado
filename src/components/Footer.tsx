@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="mx-auto max-w-[1320px] px-5 pb-10 pt-16 md:px-8">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <img src={logo} alt="Seu Ap Facilitado, a um clique de distância" className="w-64 rounded-2xl" />
+          <img src={logo} alt="Seu Ap Facilitado, a um clique de distância" className="w-40 rounded-full" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
             Seu AP a um clique de distância. Consultoria premium e exclusiva em apartamentos na planta, em construção e prontos.
           </p>
