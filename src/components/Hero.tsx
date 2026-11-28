@@ -22,7 +22,7 @@ export default function Hero({ children }: { children: ReactNode }) {
       }
       intro={
         <div className="flex max-w-xl flex-col items-center gap-5">
-          <p className="hidden text-sm leading-relaxed text-white/80 sm:block sm:text-base">
+          <p className="hidden text-sm leading-relaxed text-white/80 sm:block sm:text-base [@media(max-height:780px)]:!hidden">
             Descubra o apartamento certo para a sua próxima história, com um corretor ao seu lado do
             primeiro clique à chave na mão.
           </p>

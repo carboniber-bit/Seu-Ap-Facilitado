@@ -42,6 +42,7 @@ export default function ScrollExpandMedia({
   const [mediaFullyExpanded, setMediaFullyExpanded] = useState(startExpanded)
   const [touchStartY, setTouchStartY] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
+  const [vh, setVh] = useState(900)
 
   const expandAll = () => {
     setScrollProgress(1)
@@ -148,14 +149,18 @@ export default function ScrollExpandMedia({
   }, [mediaFullyExpanded])
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768)
+    const check = () => {
+      setIsMobile(window.innerWidth < 768)
+      setVh(window.innerHeight)
+    }
     check()
     window.addEventListener('resize', check)
     return () => window.removeEventListener('resize', check)
   }, [])
 
   const mediaWidth = 300 + scrollProgress * (isMobile ? 650 : 1250)
-  const mediaHeight = 400 + scrollProgress * (isMobile ? 200 : 400)
+  const baseHeight = Math.min(400, vh * 0.4)
+  const mediaHeight = baseHeight + scrollProgress * (isMobile ? 200 : 400)
   const textShift = scrollProgress * (isMobile ? 180 : 150)
   const introOpacity = Math.max(0, 1 - scrollProgress * 2.5)
 
@@ -206,24 +211,22 @@ export default function ScrollExpandMedia({
                   />
                 </div>
 
-                <div className="relative z-10 mt-5 flex flex-col items-center text-center">
-                  {date && (
-                    <p
-                      className="text-lg font-medium text-gold"
-                      style={{ transform: `translateX(-${textShift}vw)` }}
-                    >
-                      {date}
-                    </p>
-                  )}
-                  {scrollToExpand && (
-                    <p
-                      className="mt-1 text-sm font-medium text-white/75"
-                      style={{ transform: `translateX(${textShift}vw)` }}
-                    >
-                      {scrollToExpand}
-                    </p>
-                  )}
-                </div>
+                {date && (
+                  <p
+                    className="absolute inset-x-0 -top-9 z-10 text-center text-lg font-medium text-gold"
+                    style={{ transform: `translateX(-${textShift}vw)` }}
+                  >
+                    {date}
+                  </p>
+                )}
+                {scrollToExpand && (
+                  <p
+                    className="absolute inset-x-0 -bottom-8 z-10 text-center text-sm font-medium text-white/75"
+                    style={{ transform: `translateX(${textShift}vw)` }}
+                  >
+                    {scrollToExpand}
+                  </p>
+                )}
               </motion.div>
 
               <div className="pointer-events-none relative z-10 flex w-full flex-col items-center justify-center gap-3 text-center">
