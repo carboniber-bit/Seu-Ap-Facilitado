@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import { MAPS_LINK } from '../lib'
 import { Star } from './Icons'
 import { Button, Section, Tag } from './ui'
@@ -27,9 +28,9 @@ export default function Reviews() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Tag>Avaliações</Tag>
-            <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
+            <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
               <span className="text-gold">Quem fechou negócio</span> conta como foi.
-            </h2>
+            </ScrollFloat>
           </div>
           <div className="flex items-center gap-6 lg:col-span-5 lg:justify-end">
             <p className="text-7xl font-semibold leading-none tracking-tight text-gold">5.0</p>

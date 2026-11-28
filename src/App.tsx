@@ -11,8 +11,10 @@ import Process from './components/Process'
 import Reviews from './components/Reviews'
 import Services from './components/Services'
 import { waLink } from './lib'
+import { useScrollReveal } from './useScrollReveal'
 
 export default function App() {
+  useScrollReveal()
   return (
     <>
       <Header />

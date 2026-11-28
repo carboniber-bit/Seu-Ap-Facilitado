@@ -45,3 +45,9 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Entrada dos itens ao rolar a página */
+.sr-item { opacity: 0; }
+.sr-in { animation: sr-rise .8s cubic-bezier(.2,.7,.2,1) var(--sr-d, 0ms) both; }
+@keyframes sr-rise { from { opacity: 0; transform: translateY(32px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sr-item { opacity: 1; } .sr-in { animation: none; } }

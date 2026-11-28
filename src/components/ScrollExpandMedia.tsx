@@ -165,7 +165,7 @@ export default function ScrollExpandMedia({
 
   const mediaWidth = 300 + scrollProgress * (isMobile ? 650 : 1250)
   const baseHeight = Math.min(400, vh * 0.4)
-  const mediaHeight = baseHeight + scrollProgress * (isMobile ? 200 : 400)
+  const mediaHeight = baseHeight + scrollProgress * (isMobile ? 260 : 400)
   const textShift = scrollProgress * (isMobile ? 180 : 150)
   const fade = Math.min(Math.max((scrollProgress - 0.3) / 0.5, 0), 1)
   const introOpacity = Math.max(0, 1 - scrollProgress * 2.5)
@@ -211,18 +211,10 @@ export default function ScrollExpandMedia({
                   />
                   {secondMediaSrc && (
                     <div className="absolute inset-0 overflow-hidden" style={{ opacity: fade }}>
-                      {isMobile && (
-                        <img
-                          src={secondMediaSrc}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
-                        />
-                      )}
                       <img
                         src={secondMediaSrc}
                         alt={secondMediaAlt}
-                        className={`relative h-full w-full ${isMobile ? 'object-contain' : 'object-cover'}`}
+                        className="relative h-full w-full object-cover"
                       />
                     </div>
                   )}

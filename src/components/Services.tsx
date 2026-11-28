@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import { ArtEmpreendimento, ArtNegociar, ArtPapelada } from './Illustrations'
 import { Section, Tag } from './ui'
 
@@ -25,23 +26,23 @@ export default function Services() {
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Tag>Serviços</Tag>
-          <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
+          <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
             <span className="text-gold">Comprar na planta fica mais simples</span> quando alguém cuida de
             tudo com você.
-          </h2>
+          </ScrollFloat>
         </div>
-        <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8 lg:self-start">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:col-span-8 lg:self-start">
           {services.map((s) => (
             <article
               key={s.title}
-              className="group flex flex-col justify-start gap-6 rounded-3xl border border-dashed border-line bg-surface p-6 transition-colors hover:border-gold/60"
+              className="group flex flex-col justify-start gap-3 rounded-2xl border border-dashed border-line bg-surface p-2 sm:gap-6 sm:rounded-3xl sm:p-6 transition-colors hover:border-gold/60"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-dashed border-line bg-black">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-lg sm:rounded-2xl border border-dashed border-line bg-black">
                 {s.art}
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-gold">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">{s.text}</p>
+                <h3 className="text-[10.5px] font-semibold leading-snug text-gold sm:text-lg">{s.title}</h3>
+                <p className="mt-2 text-[10px] leading-snug text-white/70 sm:mt-3 sm:text-sm sm:leading-relaxed">{s.text}</p>
               </div>
             </article>
           ))}

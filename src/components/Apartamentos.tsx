@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import { BOREAL, MAXIMA, AZZURE } from '../empreendimentos'
 import Empreendimento from './Empreendimento'
 import { Section, Tag } from './ui'
@@ -15,9 +16,9 @@ export default function Apartamentos() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Tag>Apartamentos</Tag>
-            <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
+            <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
               <span className="text-gold">Compre antes de a obra terminar</span> e escolha a planta que combina com você.
-            </h2>
+            </ScrollFloat>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/65 lg:col-span-5 lg:justify-self-end">
             Empreendimentos reais que a gente atende em Osasco. Veja fotos, plantas e vídeos dos decorados e fale

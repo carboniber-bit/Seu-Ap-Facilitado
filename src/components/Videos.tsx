@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { INSTAGRAM, VIDEOS } from '../lib'
 
 function PlayIcon({ size = 22 }: { size?: number }) {
@@ -25,7 +26,7 @@ function VideoModal({ video, onClose }: { video: (typeof VIDEOS)[number]; onClos
     }
   }, [onClose])
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -33,28 +34,34 @@ function VideoModal({ video, onClose }: { video: (typeof VIDEOS)[number]; onClos
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-0 sm:p-6"
       onClick={onClose}
     >
-      <button
-        ref={closeRef}
-        type="button"
-        onClick={onClose}
-        aria-label="Fechar vídeo"
-        className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-gold text-black"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
-      <video
-        className="h-full max-h-[100dvh] w-full max-w-full bg-black object-contain sm:h-[94dvh] sm:w-auto sm:rounded-3xl"
-        style={{ aspectRatio: '9 / 16' }}
-        src={video.src}
-        poster={video.poster}
-        controls
-        autoPlay
-        playsInline
+      <div
+        className="relative h-full max-h-[100dvh] sm:h-[94dvh]"
+        style={{ aspectRatio: '9 / 16', maxWidth: '100%' }}
         onClick={(e) => e.stopPropagation()}
-      />
-    </div>
+      >
+        <video
+          className="h-full w-full bg-black object-contain sm:rounded-3xl"
+          src={video.src}
+          poster={video.poster}
+          controls
+          autoPlay
+          playsInline
+        />
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar vídeo"
+          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-white ring-1 ring-white/30 backdrop-blur hover:bg-gold hover:text-black sm:right-4 sm:top-4"
+          style={{ marginTop: 'env(safe-area-inset-top)' }}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>,
+    document.body,
   )
 }
 

@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import { useState } from 'react'
 import { ADDRESS, INSTAGRAM, INSTAGRAM_HANDLE, MAPS_EMBED, MAPS_LINK, PHONE_DISPLAY, waLink } from '../lib'
 import { Clock, Instagram, Phone, Pin, Whatsapp } from './Icons'
@@ -23,9 +24,9 @@ export default function Contact() {
     <Section id="contato">
       <div className="mx-auto max-w-[1320px] px-5 py-20 md:px-8 md:py-28">
         <Tag>Contato</Tag>
-        <h2 className="mt-5 max-w-3xl text-[clamp(2.2rem,5.5vw,4.4rem)] font-semibold leading-[1.05] tracking-tight">
+        <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 max-w-3xl text-[clamp(2.2rem,5.5vw,4.4rem)] font-semibold leading-[1.05] tracking-tight">
           <span className="text-gold">Vamos achar o seu AP?</span> Conte o que você procura.
-        </h2>
+        </ScrollFloat>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-12">
           <form onSubmit={submit} className="rounded-3xl border border-dashed border-line bg-surface p-7 md:p-9 lg:col-span-5">

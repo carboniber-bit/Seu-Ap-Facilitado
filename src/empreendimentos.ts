@@ -54,7 +54,7 @@ export const AZZURE: Empreendimento = {
   ],
   price: { value: 'R$ 640.000', note: 'Unidades de 63 m²' },
   media: [
-    { type: 'image', src: azzureFachada, label: 'Fachada', alt: 'Fachada das duas torres do Azzure Resort Life ao entardecer', fit: 'blur' },
+    { type: 'image', src: azzureFachada, label: 'Fachada', alt: 'Fachada das duas torres do Azzure Resort Life ao entardecer' },
     { type: 'video', src: '/videos/azzure-98.mp4', poster: '/videos/azzure-98.jpg', label: 'Vídeo 98 m²', alt: 'Vídeo do apartamento decorado Azzure de 98 metros quadrados' },
     { type: 'video', src: '/videos/azzure-120.mp4', poster: '/videos/azzure-120.jpg', label: 'Vídeo 120 m²', alt: 'Vídeo do apartamento decorado Azzure de 120 metros quadrados' },
     { type: 'image', src: azzureSala, label: 'Sala de jantar', alt: 'Sala de jantar integrada ao estar, com mesa posta e painel de madeira', fit: 'cover' },

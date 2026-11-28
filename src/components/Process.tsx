@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import Videos from './Videos'
 import { Section, Tag } from './ui'
 
@@ -28,9 +29,9 @@ export default function Process() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Tag>Como funciona</Tag>
-            <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
+            <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
               <span className="text-gold">Quatro passos.</span> Você sabe onde está em todos eles.
-            </h2>
+            </ScrollFloat>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/70">
               Sem surpresa no meio do caminho: a cada etapa o corretor mostra o que já foi feito e o que
               vem a seguir.

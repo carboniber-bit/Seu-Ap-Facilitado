@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import corretores from '../assets/corretores.jpg'
 import { INSTAGRAM, waLink } from '../lib'
 import { Button, Section, Tag } from './ui'
@@ -8,9 +9,9 @@ export default function About() {
       <div className="mx-auto max-w-[1320px] px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <Tag>Uma imobiliária diferente</Tag>
-          <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
+          <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
             Atendimento próximo, do primeiro contato à assinatura.
-          </h2>
+          </ScrollFloat>
         </div>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] border border-dashed border-line bg-line lg:grid-cols-12">

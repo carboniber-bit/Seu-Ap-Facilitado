@@ -1,3 +1,4 @@
+import ScrollFloat from './ScrollFloat'
 import { waLink } from '../lib'
 import { Button, Section, Tag } from './ui'
 
@@ -43,9 +44,9 @@ export default function Faq() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <Tag>Dúvidas</Tag>
-            <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
+            <ScrollFloat effect="blur" splitBy="words" containerClassName="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
               <span className="text-gold">Perguntas</span> que todo mundo faz antes de comprar.
-            </h2>
+            </ScrollFloat>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/70">
               Não achou a sua? Mande no WhatsApp que um corretor responde.
             </p>
