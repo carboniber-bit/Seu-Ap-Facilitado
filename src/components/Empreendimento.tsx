@@ -28,14 +28,17 @@ export default function Empreendimento({ data }: { data: Emp }) {
               href={cur.src}
               target="_blank"
               rel="noopener noreferrer"
-              className="block h-full w-full bg-white"
+              className="relative block h-full w-full overflow-hidden bg-white"
               aria-label={`Abrir imagem em tamanho maior: ${cur.label}`}
             >
+              {cur.fit === 'blur' && (
+                <img src={cur.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl" />
+              )}
               <img
                 key={cur.src}
                 src={cur.src}
                 alt={cur.alt}
-                className={`h-full w-full ${cur.fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                className={`relative h-full w-full ${cur.fit === 'contain' || cur.fit === 'blur' ? 'object-contain' : 'object-cover'}`}
                 loading={i === 0 ? 'eager' : 'lazy'}
               />
             </a>

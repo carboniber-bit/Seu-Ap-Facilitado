@@ -1,4 +1,7 @@
-import azzureFachada from './assets/azzure-predio.jpg'
+import azzureFachada from './assets/azzure-fachada.jpg'
+import azzureSala from './assets/azzure-sala.jpg'
+import azzureEstar from './assets/azzure-estar.jpg'
+import azzureVaranda from './assets/azzure-varanda.jpg'
 import azzure98 from './assets/azzure-planta-98.jpg'
 import azzure120 from './assets/azzure-planta-120.jpg'
 import maximaPredio from './assets/maxima-predio.jpg'
@@ -8,7 +11,7 @@ import maximaQuadra from './assets/maxima-quadra.jpg'
 import maximaPlanta from './assets/maxima-planta.jpg'
 
 export type Media =
-  | { type: 'image'; src: string; label: string; alt: string; fit?: 'cover' | 'contain' }
+  | { type: 'image'; src: string; label: string; alt: string; fit?: 'cover' | 'contain' | 'blur' }
   | { type: 'video'; src: string; poster: string; label: string; alt: string }
 
 export type Empreendimento = {
@@ -46,7 +49,12 @@ export const AZZURE: Empreendimento = {
     { a: '120 m²', b: '3 suítes' },
   ],
   media: [
-    { type: 'image', src: azzureFachada, label: 'Fachada', alt: 'Fachada das torres do Azzure Resort Life ao entardecer', fit: 'cover' },
+    { type: 'image', src: azzureFachada, label: 'Fachada', alt: 'Fachada das duas torres do Azzure Resort Life ao entardecer', fit: 'blur' },
+    { type: 'video', src: '/videos/azzure-98.mp4', poster: '/videos/azzure-98.jpg', label: 'Vídeo 98 m²', alt: 'Vídeo do apartamento decorado Azzure de 98 metros quadrados' },
+    { type: 'video', src: '/videos/azzure-120.mp4', poster: '/videos/azzure-120.jpg', label: 'Vídeo 120 m²', alt: 'Vídeo do apartamento decorado Azzure de 120 metros quadrados' },
+    { type: 'image', src: azzureSala, label: 'Sala de jantar', alt: 'Sala de jantar integrada ao estar, com mesa posta e painel de madeira', fit: 'cover' },
+    { type: 'image', src: azzureEstar, label: 'Sala e cozinha', alt: 'Sala de estar e jantar integrada à cozinha, com varanda ao fundo', fit: 'cover' },
+    { type: 'image', src: azzureVaranda, label: 'Living e varanda', alt: 'Living amplo integrado à cozinha e à varanda gourmet', fit: 'cover' },
     { type: 'image', src: azzure98, label: 'Planta 98 m²', alt: 'Planta do apartamento decorado Azzure de 98 metros quadrados, com 2 suítes e 2 vagas', fit: 'contain' },
     { type: 'image', src: azzure120, label: 'Planta 120 m²', alt: 'Planta do apartamento decorado Azzure de 120 metros quadrados, com 3 suítes e 2 vagas', fit: 'contain' },
   ],
