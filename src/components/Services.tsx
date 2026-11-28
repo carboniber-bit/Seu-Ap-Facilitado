@@ -4,8 +4,8 @@ import { Section, Tag } from './ui'
 const services = [
   {
     icon: <Home />,
-    title: 'Encontrar o imóvel',
-    text: 'Entendemos o seu orçamento, o bairro e o prazo, e mostramos só o que faz sentido para você.',
+    title: 'Escolher o empreendimento',
+    text: 'Lançamentos e obras na planta em Osasco, Barueri e Alphaville, escolhidos pelo seu orçamento, bairro e prazo.',
   },
   {
     icon: <Shield />,
@@ -15,7 +15,7 @@ const services = [
   {
     icon: <Doc />,
     title: 'Resolver a papelada',
-    text: 'Acompanhamos financiamento e documentação até a entrega das chaves.',
+    text: 'Contrato, financiamento e documentação acompanhados até a entrega das chaves.',
   },
 ]
 
@@ -26,7 +26,7 @@ export default function Services() {
         <div className="lg:col-span-4">
           <Tag>Serviços</Tag>
           <h2 className="mt-5 text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-tight tracking-tight">
-            <span className="text-gold">Comprar um AP fica mais simples</span> quando alguém cuida de
+            <span className="text-gold">Comprar na planta fica mais simples</span> quando alguém cuida de
             tudo com você.
           </h2>
         </div>

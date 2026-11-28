@@ -1,5 +1,5 @@
 import logo from '../assets/logo.png'
-import { INSTAGRAM, NAV, PHONE_DISPLAY, waLink } from '../lib'
+import { CRECI, INSTAGRAM, INSTAGRAM_HANDLE, NAV, REGIOES, PHONE_DISPLAY, waLink } from '../lib'
 import { Instagram, Whatsapp } from './Icons'
 
 export default function Footer() {
@@ -9,8 +9,7 @@ export default function Footer() {
         <div className="md:col-span-5">
           <img src={logo} alt="Seu Ap Facilitado, a um clique de distância" className="w-64 rounded-2xl" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
-            Seu AP a um clique de distância. Imobiliária em Osasco, SP, com consultoria do início ao
-            fim.
+            Seu AP a um clique de distância. Consultoria premium e exclusiva em apartamentos na planta, em construção e prontos.
           </p>
         </div>
         <nav className="md:col-span-3" aria-label="Rodapé">
@@ -29,13 +28,13 @@ export default function Footer() {
             <Whatsapp width={18} height={18} /> {PHONE_DISPLAY}
           </a>
           <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-sm text-white/80 hover:text-gold">
-            <Instagram width={18} height={18} /> Instagram
+            <Instagram width={18} height={18} /> {INSTAGRAM_HANDLE}
           </a>
         </div>
       </div>
       <div className="mt-14 flex flex-col justify-between gap-3 border-t border-dashed border-line pt-6 text-xs text-mist sm:flex-row">
         <p>© 2026 Seu Ap Facilitado. Todos os direitos reservados.</p>
-        <p>Osasco, São Paulo</p>
+        <p>{CRECI} · {REGIOES}</p>
       </div>
     </footer>
   )

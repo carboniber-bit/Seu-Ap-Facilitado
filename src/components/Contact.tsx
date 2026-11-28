@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ADDRESS, INSTAGRAM, MAPS_EMBED, MAPS_LINK, PHONE_DISPLAY, waLink } from '../lib'
+import { ADDRESS, INSTAGRAM, INSTAGRAM_HANDLE, MAPS_EMBED, MAPS_LINK, PHONE_DISPLAY, waLink } from '../lib'
 import { Clock, Instagram, Phone, Pin, Whatsapp } from './Icons'
 import { Section, Tag } from './ui'
 
@@ -8,7 +8,7 @@ const field =
 
 export default function Contact() {
   const [nome, setNome] = useState('')
-  const [interesse, setInteresse] = useState('Comprar um imóvel')
+  const [interesse, setInteresse] = useState('Comprar apartamento na planta')
   const [msg, setMsg] = useState('')
 
   const submit = (e: React.FormEvent) => {
@@ -40,7 +40,7 @@ export default function Contact() {
             <div className="mt-5">
               <label htmlFor="interesse" className="text-sm font-medium">Como podemos ajudar</label>
               <select id="interesse" className={field} value={interesse} onChange={(e) => setInteresse(e.target.value)}>
-                <option>Comprar um imóvel</option>
+                <option>Comprar apartamento na planta</option>
                 <option>Vender um imóvel</option>
                 <option>Entender o financiamento</option>
                 <option>Tirar uma dúvida</option>
@@ -65,7 +65,7 @@ export default function Contact() {
                 { icon: <Pin />, label: 'Endereço', value: ADDRESS, href: MAPS_LINK },
                 { icon: <Phone />, label: 'Telefone e WhatsApp', value: PHONE_DISPLAY, href: waLink() },
                 { icon: <Clock />, label: 'Horário', value: 'Aberto 24 horas', href: undefined },
-                { icon: <Instagram />, label: 'Instagram', value: 'Ver no Instagram', href: INSTAGRAM },
+                { icon: <Instagram />, label: 'Instagram', value: INSTAGRAM_HANDLE, href: INSTAGRAM },
               ].map((i) => {
                 const inner = (
                   <>

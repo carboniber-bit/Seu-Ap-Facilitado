@@ -1,3 +1,4 @@
+import Videos from './Videos'
 import { Section, Tag } from './ui'
 
 const steps = [
@@ -6,23 +7,24 @@ const steps = [
     text: 'Você conta o que busca, o orçamento e o prazo. A gente ouve antes de indicar qualquer coisa.',
   },
   {
-    title: 'Seleção de opções',
-    text: 'Reunimos imóveis dentro do seu perfil e explicamos os pontos fortes e fracos de cada um.',
+    title: 'Escolha do empreendimento',
+    text: 'Apresentamos lançamentos e obras em andamento em Osasco, Barueri e Alphaville, explicando planta, localização e construtora.',
   },
   {
     title: 'Visita e negociação',
-    text: 'Acompanhamos você nas visitas e negociamos as condições com transparência.',
+    text: 'Acompanhamos você no stand e no decorado e negociamos entrada e condições de pagamento com transparência.',
   },
   {
-    title: 'Fechamento e chaves',
-    text: 'Cuidamos da documentação e do financiamento até você receber as chaves.',
+    title: 'Contrato e chaves',
+    text: 'Cuidamos do contrato, da documentação e do financiamento, e seguimos com você até a entrega das chaves.',
   },
 ]
 
 export default function Process() {
   return (
     <Section id="processo" className="bg-surface/40">
-      <div className="mx-auto grid max-w-[1320px] gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1320px] px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Tag>Como funciona</Tag>
@@ -52,6 +54,8 @@ export default function Process() {
             </li>
           ))}
         </ol>
+        </div>
+        <Videos />
       </div>
     </Section>
   )

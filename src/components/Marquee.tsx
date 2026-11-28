@@ -2,9 +2,9 @@ import { Star } from './Icons'
 
 const items = [
   'Nota 5.0 no Google',
-  'Consultoria do início ao fim',
+  'Apartamentos na planta, em construção e prontos',
   'Aberto 24 horas',
-  'Atendimento em Osasco, SP',
+  'Osasco • Barueri • Alphaville',
   'Corretores atenciosos',
   'Tudo bem explicado',
 ]
