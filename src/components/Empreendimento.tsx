@@ -44,7 +44,7 @@ export default function Empreendimento({ data }: { data: Emp }) {
             </a>
           )}
           <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-black">
-            Exemplo real
+            Empreendimento real
           </span>
         </div>
 

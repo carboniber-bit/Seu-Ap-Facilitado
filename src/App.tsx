@@ -1,6 +1,7 @@
 import About from './components/About'
+import Apartamentos from './components/Apartamentos'
 import Contact from './components/Contact'
-import Examples from './components/Examples'
+import Faq from './components/Faq'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -19,10 +20,11 @@ export default function App() {
         <main className="mx-auto w-full max-w-[1320px] border-x border-dashed border-line bg-black">
           <Marquee />
           <About />
+          <Apartamentos />
           <Services />
           <Process />
-          <Examples />
           <Reviews />
+          <Faq />
           <Contact />
         </main>
         <Footer />

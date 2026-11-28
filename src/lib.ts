@@ -36,9 +36,10 @@ export const waLink = (text = 'Olá! Vim pelo site e quero ajuda para encontrar 
 
 export const NAV = [
   { label: 'A imobiliária', href: '#imobiliaria' },
+  { label: 'Apartamentos', href: '#apartamentos' },
   { label: 'Serviços', href: '#servicos' },
   { label: 'Como funciona', href: '#processo' },
-  { label: 'Exemplos', href: '#exemplos' },
   { label: 'Avaliações', href: '#avaliacoes' },
+  { label: 'Dúvidas', href: '#duvidas' },
   { label: 'Contato', href: '#contato' },
 ]

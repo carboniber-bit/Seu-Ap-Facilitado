@@ -17,7 +17,7 @@ export default function Header() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Principal">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="text-sm text-white/75 transition-colors hover:text-gold">
               {n.label}
@@ -31,7 +31,7 @@ export default function Header() {
           </Button>
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-white lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-white xl:hidden"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -42,7 +42,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-dashed border-line bg-black px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-dashed border-line bg-black px-5 pb-6 pt-2 xl:hidden" aria-label="Mobile">
           {NAV.map((n) => (
             <a
               key={n.href}

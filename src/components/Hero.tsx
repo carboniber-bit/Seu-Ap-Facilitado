@@ -27,7 +27,7 @@ export default function Hero({ children }: { children: ReactNode }) {
             primeiro clique à chave na mão.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button href="#servicos">Descubra seu AP</Button>
+            <Button href="#apartamentos">Descubra seu AP</Button>
             <Button href={waLink()} external variant="outline" className="hidden sm:inline-flex">
               Falar no WhatsApp
             </Button>

@@ -4,6 +4,8 @@ import azzureEstar from './assets/azzure-estar.jpg'
 import azzureVaranda from './assets/azzure-varanda.jpg'
 import azzure98 from './assets/azzure-planta-98.jpg'
 import azzure120 from './assets/azzure-planta-120.jpg'
+import borealFachada from './assets/boreal-fachada.jpg'
+import borealLojas from './assets/boreal-lojas.jpg'
 import maximaPredio from './assets/maxima-predio.jpg'
 import maximaFachada from './assets/maxima-fachada.jpg'
 import maximaPiscina from './assets/maxima-piscina.jpg'
@@ -92,4 +94,35 @@ export const MAXIMA: Empreendimento = {
   ],
   cta: 'Quero saber mais do Máxima',
   waMessage: 'Olá! Tenho interesse no Máxima (Presidente Altino, Osasco), apartamento de 59 m². Pode me passar valores e condições?',
+}
+
+export const BOREAL: Empreendimento = {
+  id: 'boreal',
+  name: 'Boreal',
+  place: 'Vila Osasco, Osasco',
+  summary:
+    'Apartamentos de 41 ou 72 m² em Vila Osasco, com lojas comerciais na Av. Visconde de Nova Granada. Mais um trabalho real da Seu AP Facilitado, com entrega prevista para outubro de 2028.',
+  ficha: [
+    { k: 'Metragem', v: '41 ou 72 m²' },
+    { k: 'Plantas', v: '2 suítes ou 3 dormitórios' },
+    { k: 'Vagas', v: '1 ou 2, livres, cobertas e demarcadas' },
+    { k: 'Entrega', v: 'Outubro de 2028' },
+  ],
+  chipsTitle: 'Diferenciais da unidade',
+  chips: [
+    'Paredes convencionais',
+    'Churrasqueira a carvão',
+    'Depósito privativo no andar',
+    '4 pontos para ar-condicionado',
+    'Janelas com persianas blackout',
+    'Fechadura com biometria',
+  ],
+  media: [
+    { type: 'image', src: borealFachada, label: 'Fachada', alt: 'Fachada da torre do Boreal ao entardecer', fit: 'cover' },
+    { type: 'video', src: '/videos/boreal-1.mp4', poster: '/videos/boreal-1.jpg', label: 'Vídeo 72 m²', alt: 'Vídeo do apartamento decorado Boreal de 72 metros quadrados' },
+    { type: 'video', src: '/videos/boreal-2.mp4', poster: '/videos/boreal-2.jpg', label: 'Vídeo 41 m²', alt: 'Vídeo do apartamento decorado Boreal de 41 metros quadrados' },
+    { type: 'image', src: borealLojas, label: 'Lojas', alt: 'Lojas comerciais do Boreal na Av. Visconde de Nova Granada', fit: 'blur' },
+  ],
+  cta: 'Quero saber mais do Boreal',
+  waMessage: 'Olá! Tenho interesse no Boreal (Vila Osasco, Osasco), apartamentos de 41 ou 72 m². Pode me passar valores e condições?',
 }
